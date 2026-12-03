@@ -1,0 +1,260 @@
+<style>
+	.bd_tb .tc { text-align:center; width:auto; white-space:nowrap; }
+	.bd_tb .tb,
+	.bd_tb tfoot tr { background-color:#f9f9f9; }
+	.bd_tb .tc span { width:auto; display:inline-block; padding:3px 10px; border-radius:999px; background:#f97316; color:#fff !important; text-decoration:none !important; transition: background .15s; font-size:12px; font-weight:700; line-height:1.5; white-space:nowrap; }
+	.bd_tb .tc span:hover { background:#ea580c; color:#fff; }
+	.bd_tb .mh_file_ad td { background:transparent; text-align:center; padding:8px 10px; max-width:0; }
+	.bd_tb .mh_file_ad .mh_ad_box { display:flex; justify-content:center; width:100%; }
+	.bd_tb td.mh_file_dn { position:relative; }
+	.bd_tb .mh_file_del { position:absolute; top:50%; right:5px; margin:-8px 0 0 0; width:16px; height:16px; padding:0; border:1px solid #eee; border-radius:50%; background:#FF6600; color:#fff; font-size:10px; font-weight:700; line-height:14px; text-align:center; cursor:pointer; box-sizing:border-box; box-shadow:inset 0 2px 2px rgba(255,255,255,.45), inset 0 -2px 2px rgba(0,0,0,.18); text-shadow:0 1px 1px rgba(0,0,0,.25); transition:box-shadow .15s; }
+	.bd_tb .mh_file_del:hover { box-shadow:inset 0 2px 2px rgba(255,255,255,.55), inset 0 -2px 2px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.4); }
+	.bd_tb .mh_file_del::before, .bd_tb .mh_file_del::after { white-space:nowrap; line-height:normal; font-size:12px; font-weight:400; text-shadow:none; text-align:center; letter-spacing:normal; }
+	.bd_tb .mh_file_del:active { box-shadow:inset 0 1px 3px rgba(0,0,0,.35); }
+</style>
+
+<?php
+if(!function_exists('mh_get_zip_version'))
+{
+	function mh_get_zip_version($file)
+	{
+		$cache_key = 'mh:zip_version:' . $file->file_srl;
+		$cached = Rhymix\Framework\Cache::get($cache_key);
+		if($cached !== null && $cached !== false)
+		{
+			return $cached;
+		}
+
+		$version = '';
+		$zip_path = '';
+		$is_temp = false;
+
+		if(class_exists('bsplus_external_storage') && !empty($file->file_srl))
+		{
+			$oModel = getModel('bsplus_external_storage');
+			$map = $oModel ? $oModel->getMapByFileSrl($file->file_srl) : null;
+
+			if($map && $map->status === 'migrated' && $map->storage_type !== 'local')
+			{
+				$config = $oModel->getConfig();
+				$driver = StorageDriverFactory::create($config, $map->storage_type, $map->storage_root);
+				if($driver)
+				{
+					$tmp = tempnam(sys_get_temp_dir(), 'mhver_');
+					if($driver->downloadToLocal($map->remote_path, $tmp))
+					{
+						$zip_path = $tmp;
+						$is_temp = true;
+					}
+					else
+					{
+						@unlink($tmp);
+					}
+				}
+			}
+		}
+
+		if($zip_path === '')
+		{
+			$real_path = FileHandler::getRealPath($file->uploaded_filename);
+			if($real_path && is_file($real_path))
+			{
+				$zip_path = $real_path;
+			}
+		}
+
+		if($zip_path !== '')
+		{
+			$zip = new ZipArchive();
+			if($zip->open($zip_path) === true)
+			{
+				$candidates = array();
+				for($i = 0; $i < $zip->numFiles; $i++)
+				{
+					$entry_name = $zip->getNameIndex($i);
+					$base_name = basename($entry_name);
+					$parent_name = basename(dirname($entry_name));
+
+					if($base_name == 'info.xml' && $parent_name == 'conf')
+					{
+						$candidates[1] = $i;
+					}
+					elseif($base_name == 'skin.xml')
+					{
+						$candidates[2] = $i;
+					}
+					elseif($base_name == 'info.xml')
+					{
+						$candidates[3] = $i;
+					}
+				}
+				ksort($candidates);
+
+				if($candidates)
+				{
+					$xml_content = $zip->getFromIndex(reset($candidates));
+					if(preg_match('/<version>\s*([\d.]+)\s*<\/version>/i', $xml_content, $m))
+					{
+						$version = $m[1];
+					}
+				}
+				$zip->close();
+			}
+
+			if($is_temp)
+			{
+				@unlink($zip_path);
+			}
+		}
+
+		if($version === '' && !empty($file->source_filename) && preg_match('/V(\d+(?:\.\d+)*)/i', $file->source_filename, $m))
+		{
+			$version = $m[1];
+		}
+
+		Rhymix\Framework\Cache::set($cache_key, $version, 60 * 60 * 24 * 30);
+
+		return $version;
+	}
+}
+?>
+
+<div id="files_{$oDocument->document_srl}" class="rd_fnt rd_file">
+	{@ $re_files = $oDocument->getUploadedFiles(); }
+	{@ if(!is_array($re_files)) $re_files = array(); }
+	<!--@if($mi->files_reverse == '')-->{@ $re_files = array_reverse($re_files) }<!--@end-->
+	{@ $mh_has_version = false }
+	<!--@foreach($re_files as $mh_vf)-->
+		<!--@if(mh_get_zip_version($mh_vf) !== '')-->{@ $mh_has_version = true }<!--@end-->
+	<!--@end-->
+	{@ $mh_ad_pos = $mi->files_ad_position ?: '' }
+	{@ $mh_ad_count = $mi->files_ad_count ? (int) $mi->files_ad_count : 0 }
+	{@ $mh_total_files = count($re_files) }
+	{@ $mh_is_admin = ($logged_info && $logged_info->is_admin == 'Y' && $mh_total_files > 0) }
+	{@ $mh_del_seq = $mh_is_admin ? FileController::setUploadInfo(0, $oDocument->document_srl, $oDocument->get('module_srl')) : 0 }
+	{@ $mh_ad_colspan = $mo ? ($mh_has_version ? '3' : '2') : ($mh_has_version ? '5' : '4') }
+	{@ $mh_ad_is_mobile = \Rhymix\Framework\UA::isMobile() && trim((string)$mi->files_ads_code_mobile) !== '' }
+	{@ $mh_ad_code = html_entity_decode(trim((string)($mh_ad_is_mobile ? $mi->files_ads_code_mobile : $mi->files_ads_code)), ENT_QUOTES, 'UTF-8') }
+	<table class="et_vars bd_tb cont">
+		<thead>
+			<tr cond="$oDocument->hasUploadedFiles()" class="tb">
+				<th cond="$mh_has_version" class="tc">버전</th>
+				<th>{$lang->uploaded_files}</th>
+				<th cond="!$mo" class="tc">{$lang->regdate}</th>
+				<th cond="!$mo" class="tc">{$lang->files}</th>
+				<th class="tc">{$lang->down_no}</th>
+			</tr>
+		</thead>
+
+		<tbody cond="!$mi->files_type">
+			<block loop="$re_files=>$key,$file">
+				<tr cond="$mh_ad_pos == 'first' && $key == 0 && $mh_ad_code !== ''" class="mh_file_ad">
+					<td colspan="{$mh_ad_colspan}" data-mh-ad="{$mh_ad_is_mobile ? 'mobile' : 'pc'}"><div class="mh_ad_box">{$mh_ad_code|noescape}</div></td>
+				</tr>
+				<tr>
+					{@ $mh_ver = mh_get_zip_version($file) }
+					<td cond="$mh_has_version" class="tc"><!--@if($mh_ver)--><span>V {$mh_ver}</span><!--@end--></td>
+					<td><a href="{getUrl('')}{$file->download_url}">{$file->source_filename}</a></td>
+					<td cond="!$mo" class="tc">{zdate($file->regdate, 'Y.m.d')}</td>
+					<td cond="!$mo" class="tc">{FileHandler::filesize($file->file_size)}</td>
+					<td class="tc mh_file_dn">{number_format($file->download_count)}<button cond="$mh_is_admin" type="button" class="mh_file_del pr_tooltip" pr_color="dark" pr_position="top_right" data-file-srl="{$file->file_srl}" data-seq="{$mh_del_seq}" title="첨부파일 삭제" aria-label="첨부파일 삭제">X</button></td>
+				</tr>
+				{@ $mh_ad_show = ($mh_ad_pos == 'last') ? (($key + 1) == $mh_total_files) : (($mh_ad_pos == '') && $mh_ad_count > 0 && (($key + 1) % $mh_ad_count == 0) && ($key + 1) < $mh_total_files) }
+				<tr cond="$mh_ad_show && $mh_ad_code !== ''" class="mh_file_ad">
+				<td colspan="{$mh_ad_colspan}" data-mh-ad="{$mh_ad_is_mobile ? 'mobile' : 'pc'}"><div class="mh_ad_box">{$mh_ad_code|noescape}</div></td>
+				</tr>
+			</block>
+		</tbody>
+
+		{@ $total_downloads = 0 }
+		{@ $etc_count = 0 }
+		{@ $file_types = array() }
+		<!--@foreach($re_files as $key => $file)-->
+			{@
+				$ext = substr($file->source_filename, -4);
+				$ext = strtolower($ext);
+				$ext_img = in_array($ext,array('.jpg','jpeg','.gif','.svg','.png'));
+				$ext_video = in_array($ext,array('.mpg','mpeg','.avi','.wmv','.mp4','.mov','.mkv','.swf','.flv','.ogv','webm'));
+				$ext_audio = in_array($ext,array('.mp3','.ogg','.wma','.wav','.ape','flac','.mid'));
+				$is_etc = (!$ext_img && !$ext_video && !$ext_audio);
+				
+				$file_types[$key] = array(
+					'ext_img' => $ext_img,
+					'ext_video' => $ext_video,
+					'ext_audio' => $ext_audio,
+					'is_etc' => $is_etc
+				);
+			}
+			<!--@if(!$mi->files_etc && $is_etc)-->
+				{@ $total_downloads += $file->download_count }
+				{@ $etc_count++ }
+			<!--@end-->
+		<!--@end-->
+
+		<tbody cond="$mi->files_type">
+			<block loop="$re_files=>$key,$file">
+			<tr cond="$mh_ad_pos == 'first' && $key == 0 && $mh_ad_code !== ''" class="mh_file_ad">
+				<td colspan="{$mh_ad_colspan}" data-mh-ad="{$mh_ad_is_mobile ? 'mobile' : 'pc'}"><div class="mh_ad_box">{$mh_ad_code|noescape}</div></td>
+			</tr>
+			<tr>
+				<block cond="!$mi->files_img && $file_types[$key]['ext_img']">
+					<td cond="$mh_has_version" class="tc"></td>
+					<td><a href="{getUrl('')}{$file->download_url}">{$file->source_filename}</a></td>
+					<td cond="!$mo" class="tc">{zdate($file->regdate, 'Y.m.d')}</td>
+					<td cond="!$mo" class="tc">{FileHandler::filesize($file->file_size)}</td>
+					<td class="tc mh_file_dn">{number_format($file->download_count)}<button cond="$mh_is_admin" type="button" class="mh_file_del pr_tooltip" pr_color="dark" pr_position="top_right" data-file-srl="{$file->file_srl}" data-seq="{$mh_del_seq}" title="첨부파일 삭제" aria-label="첨부파일 삭제">X</button></td>
+				</block>
+				<block cond="!$mi->files_video && $file_types[$key]['ext_video']">
+					<td cond="$mh_has_version" class="tc"></td>
+					<td><a href="{getUrl('')}{$file->download_url}">{$file->source_filename}</a></td>
+					<td cond="!$mo" class="tc">{zdate($file->regdate, 'Y.m.d')}</td>
+					<td cond="!$mo" class="tc">{FileHandler::filesize($file->file_size)}</td>
+					<td class="tc mh_file_dn">{number_format($file->download_count)}<button cond="$mh_is_admin" type="button" class="mh_file_del pr_tooltip" pr_color="dark" pr_position="top_right" data-file-srl="{$file->file_srl}" data-seq="{$mh_del_seq}" title="첨부파일 삭제" aria-label="첨부파일 삭제">X</button></td>
+				</block>
+				<block cond="!$mi->files_audio && $file_types[$key]['ext_audio']">
+					<td cond="$mh_has_version" class="tc"></td>
+					<td><a href="{getUrl('')}{$file->download_url}">{$file->source_filename}</a></td>
+					<td cond="!$mo" class="tc">{zdate($file->regdate, 'Y.m.d')}</td>
+					<td cond="!$mo" class="tc">{FileHandler::filesize($file->file_size)}</td>
+					<td class="tc mh_file_dn">{number_format($file->download_count)}<button cond="$mh_is_admin" type="button" class="mh_file_del pr_tooltip" pr_color="dark" pr_position="top_right" data-file-srl="{$file->file_srl}" data-seq="{$mh_del_seq}" title="첨부파일 삭제" aria-label="첨부파일 삭제">X</button></td>
+				</block>
+				<block cond="!$mi->files_etc && $file_types[$key]['is_etc']">
+					{@ $mh_ver = mh_get_zip_version($file) }
+					<td cond="$mh_has_version" class="tc"><!--@if($mh_ver)--><a href="{getUrl('')}{$file->download_url}"><span><i class="xi-download-bottom"></i> {$mh_ver}</span></a><!--@end--></td>
+					<td><a href="{getUrl('')}{$file->download_url}">{$file->source_filename}</a></td>
+					<td cond="!$mo" class="tc">{zdate($file->regdate, 'Y.m.d')}</td>
+					<td cond="!$mo" class="tc">{FileHandler::filesize($file->file_size)}</td>
+					<td class="tc mh_file_dn">{number_format($file->download_count)}<button cond="$mh_is_admin" type="button" class="mh_file_del pr_tooltip" pr_color="dark" pr_position="top_right" data-file-srl="{$file->file_srl}" data-seq="{$mh_del_seq}" title="첨부파일 삭제" aria-label="첨부파일 삭제">X</button></td>
+				</block>
+			</tr>
+			{@ $mh_ad_show = ($mh_ad_pos == 'last') ? (($key + 1) == $mh_total_files) : (($mh_ad_pos == '') && $mh_ad_count > 0 && (($key + 1) % $mh_ad_count == 0) && ($key + 1) < $mh_total_files) }
+			<tr cond="$mh_ad_show && $mh_ad_code !== ''" class="mh_file_ad">
+				<td colspan="{$mh_ad_colspan}" data-mh-ad="{$mh_ad_is_mobile ? 'mobile' : 'pc'}"><div class="mh_ad_box">{$mh_ad_code|noescape}</div></td>
+			</tr>
+			</block>
+		</tbody>
+		<tfoot cond="$etc_count > 1">
+			<tr>
+				<td class="tr" colspan="{$mo ? ($mh_has_version ? '2' : '1') : ($mh_has_version ? '4' : '3')}">Total 다운로드</td>
+				<td class="tc">{number_format($total_downloads)}</td>
+			</tr>
+		</tfoot>
+	</table>
+	<script cond="$mh_is_admin">
+	jQuery(function($) {
+		$('#files_{$oDocument->document_srl}').on('click', '.mh_file_del', function() {
+			var $btn = $(this);
+			if (!confirm('이 첨부파일을 삭제하시겠습니까?\n삭제 후에는 복구할 수 없습니다.')) return;
+			$btn.prop('disabled', true);
+			exec_json('file.procFileDelete', {
+				editor_sequence: $btn.data('seq'),
+				file_srl: $btn.data('file-srl')
+			}, function() {
+				location.reload();
+			}, function() {
+				$btn.prop('disabled', false);
+			});
+		});
+	});
+	</script>
+</div>
