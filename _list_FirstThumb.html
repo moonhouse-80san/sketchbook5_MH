@@ -34,7 +34,8 @@
 		</div>
 
 		<div class="NameDate">
-			<span cond="$list_config['nick_name']"><a href="#popup_menu_area" class="member_{$document->get('member_srl')}" onclick="return false;">{$document->getNickName()}</a></span></br>
+			<span cond="$list_config['nick_name']"><a href="#popup_menu_area" class="member_{$document->get('member_srl')}" onclick="return false;">{$document->getNickName()}</a></span>
+			<small cond="!$mi->flag_user =='' && $grant->is_admin && class_exists('IPFlag')" class="m_no">{IPFlag::getCountryCode($document->get('ipaddress'), $mi->flag_kr == 'N')}</small></br>
 			<span cond="$list_config['regdate']" class="color"><b>{$document->getRegdate("M d Y")}</b></span>
 		</div>
 
