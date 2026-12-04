@@ -4116,6 +4116,54 @@
 					<title xml:lang="en">Hide</title>
 				</options>
 			</var>
+			<var name="autoscroll_hide_hours" type="select" default="24">
+				<title xml:lang="ko">　┖ 닫기 후 재표시 시간 (시간)</title>
+				<title xml:lang="en">　┖ Hours until reappear after close</title>
+				<description xml:lang="ko">닫기(X) 버튼을 누른 뒤 몇 시간이 지나면 다시 표시할지 선택합니다. '현재 페이지만'은 새로고침 시 다시 표시됩니다.</description>
+				<description xml:lang="en">Hours until the quick menu reappears after close. "Current page only" shows it again on refresh.</description>
+				<options value="none">
+					<title xml:lang="ko">현재 페이지만 (새로고침 시 표시)</title>
+					<title xml:lang="en">Current page only (show on refresh)</title>
+				</options>
+				<options value="1">
+					<title xml:lang="ko">1시간</title>
+					<title xml:lang="en">1 hour</title>
+				</options>
+				<options value="6">
+					<title xml:lang="ko">6시간</title>
+					<title xml:lang="en">6 hours</title>
+				</options>
+				<options value="12">
+					<title xml:lang="ko">12시간</title>
+					<title xml:lang="en">12 hours</title>
+				</options>
+				<options value="24">
+					<title xml:lang="ko">24시간 (기본)</title>
+					<title xml:lang="en">24 hours (default)</title>
+				</options>
+				<options value="48">
+					<title xml:lang="ko">48시간</title>
+					<title xml:lang="en">48 hours</title>
+				</options>
+				<options value="168">
+					<title xml:lang="ko">7일</title>
+					<title xml:lang="en">7 days</title>
+				</options>
+			</var>
+			<var name="autoscroll_show_on_mobile" type="radio" default="N">
+				<title xml:lang="ko">　┖ 모바일 출력</title>
+				<title xml:lang="en">　┖ Show on Mobile</title>
+				<description xml:lang="ko">모바일 기기(스마트폰·태블릿)에서 자동 스크롤 퀵메뉴를 표시할지 선택합니다.</description>
+				<description xml:lang="en">Whether to show the auto-scroll quick menu on mobile devices.</description>
+				<options value="Y">
+					<title xml:lang="ko">출력함</title>
+					<title xml:lang="en">Show</title>
+				</options>
+				<options value="N">
+					<title xml:lang="ko">출력안함</title>
+					<title xml:lang="en">Hide</title>
+				</options>
+			</var>
 			<var name="flag_user" type="radio">
 				<title xml:lang="ko">국가 표시</title>
 				<title xml:lang="en">Display Country</title>

@@ -10,10 +10,43 @@
   border: 1px solid #dcdcdc;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-  overflow: hidden;
+  overflow: visible; /* 닫기 버튼이 박스 밖으로 걸치도록 */
   text-align: center;
   user-select: none;
   font-size: 11px;
+}
+
+/* 닫기(X) 버튼 - 우측 상단에 걸치는 원형 파란 버튼 */
+.aqm-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #ffffff;
+  background-color: #4a90e2;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 20;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.aqm-close:hover {
+  background-color: #e2445c;
+  transform: scale(1.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+.aqm-close:active {
+  transform: scale(0.96);
 }
 
 /* 1. Top 영역 */
@@ -107,6 +140,7 @@
   font-weight: 600;
   font-size: 11px;
   cursor: pointer;
+  border-radius: 0 0 9px 9px; /* overflow:visible 대응, 하단 모서리 둥글게 */
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 .aqm-toggle.active {
@@ -114,4 +148,9 @@
 }
 .aqm-toggle:hover {
   opacity: 0.9;
+}
+
+/* 접힘 상태일 때 라벨이 하단이 되므로 하단 모서리 둥글게 */
+.autoscroll-quickmenu.collapsed .aqm-label {
+  border-radius: 0 0 9px 9px;
 }

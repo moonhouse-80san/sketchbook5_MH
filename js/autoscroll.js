@@ -1,5 +1,21 @@
 (function($) {
 	$(function() {
+		// 모바일 출력 여부 (스킨 설정, 기본값: 출력안함)
+		const showOnMobile = window.xe_autoscroll_show_on_mobile === 'Y';
+		const isMobile = (function() {
+			if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return true;
+			return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+		})();
+		if (isMobile && !showOnMobile) {
+			return; // 모바일에서 출력안함이면 퀵메뉴 생성하지 않음
+		}
+
+		// 닫기 후 재표시까지 시간(시간 단위, 스킨 설정 / 기본 24)
+		const hideHours = (function() {
+			const v = parseFloat(window.xe_autoscroll_hide_hours);
+			return isNaN(v) ? 24 : Math.max(0, v);
+		})();
+
 		// 다이얼 출력 여부(관리자 설정, 기본값 출력함)
 		const showSpeedDial = window.xe_autoscroll_show_speed_dial !== 'N';
 
@@ -15,6 +31,7 @@
 
 		// 퀵메뉴 박스(Top / 자동 스크롤 라벨 / Start,Stop 토글)를 body 바로 밑으로 강제 이동 (레이아웃 틀어짐 방지)
 		$('<div id="autoscroll-quickmenu" class="autoscroll-quickmenu">' +
+			'<button type="button" class="aqm-close" id="aqm-close-btn" title="닫기">×</button>' +
 			'<div id="quick-top-btn" class="aqm-top">▲ Top</div>' +
 			'<div id="autoscroll-drag-handle" class="aqm-label">자동<br>스크롤</div>' +
 			speedDialHtml +
@@ -22,6 +39,17 @@
 		'</div>').appendTo('body');
 
 		const $box = $('#autoscroll-quickmenu');
+
+		// 닫기 후 설정 시간이 지나지 않았으면 박스 숨김 유지 (만료되면 자동 재표시)
+		(function applyHiddenState() {
+			const until = parseInt(localStorage.getItem('autoscrollHiddenUntil'), 10);
+			if (until && Date.now() < until) {
+				$box.hide();
+			} else {
+				localStorage.removeItem('autoscrollHiddenUntil');
+				localStorage.removeItem('autoscrollHidden');
+			}
+		})();
 
 		// 게시판 본문 우측 끝 기준으로 퀵메뉴 박스 위치를 계산/적용
 		// 관리자 설정(content_selector)이 없어도, 흔히 쓰이는 본문 래퍼 후보들을 순서대로 자동 탐지한다.
@@ -417,14 +445,34 @@
 			});
 		});
 
+		// 닫기(X) 버튼: 스크롤 중지 후 박스 숨김 + 설정 시간(시간) 동안 숨김 유지
+		$("#aqm-close-btn").on("click", function(e) {
+			e.preventDefault();
+			e.stopPropagation();
+			stopAutoScroll(true);
+			$box.hide();
+			if (hideHours > 0) {
+				const hideUntil = Date.now() + (hideHours * 60 * 60 * 1000);
+				localStorage.setItem("autoscrollHiddenUntil", String(hideUntil));
+			} else {
+				localStorage.removeItem("autoscrollHiddenUntil");
+			}
+			localStorage.removeItem("autoscrollHidden");
+		});
+
 		$(window).on("wheel DOMMouseScroll touchstart mousedown keydown", function(e) {
 			if (isScrolling && !$(e.target).closest(".autoscroll-quickmenu").length) {
 				stopAutoScroll(true);
 			}
 		});
 
+		// 숨김 상태가 아닐 때만 이전 스크롤 ON 상태 복원
+		const isCurrentlyHidden = (function() {
+			const until = parseInt(localStorage.getItem('autoscrollHiddenUntil'), 10);
+			return until && Date.now() < until;
+		})();
 		const savedState = localStorage.getItem("autoScrollState");
-		if (savedState === "ON") {
+		if (savedState === "ON" && !isCurrentlyHidden) {
 			setTimeout(function() {
 				startAutoScroll(false);
 			}, 150);
