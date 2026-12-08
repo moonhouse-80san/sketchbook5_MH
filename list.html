@@ -5,6 +5,7 @@
 <load target="js/jquery.autogrowtextarea.min.js" type="body" />
 <load target="js/board.js" type="body" />
 <load target="js/mh_category_drill.js" type="body" />
+<load cond="$grant->manager && !$mo" target="js/wizard_toggle.js" type="body" />
 
 <script cond="$grant->is_admin!='N' && $mi->board_write_mid">
 	location.href="/?mid={$mi->board_write_mid}&act=dispBoardWrite";
@@ -118,7 +119,10 @@ jQuery(function($){
 						<div class="rd_nav<!--@if($mi->rd_nav_tx)--> rd_nav_tx<!--@end--> img_tx fr m_btn_wrp">
 							<!--// 관리자이면 설정 버튼 출력 -->
 							<!--@if($grant->manager && $mi->display_setup_button != 'N')-->
-							<a class="bubble" href="{getUrl('act','dispBoardAdminBoardInfo')}" title="{$lang->cmd_setup}"><i class="fa fa-cog"></i><b class="tx">{$lang->cmd_setup}</b></a>
+							<!--// 위저드 사용 켜기/끄기 (제일 좌측) -->
+							<a class="bubble mh_wz_toggle<!--@if($mi->wizard != 'N')--> on<!--@end-->" href="#" data-skin-url="{getUrl('act','dispBoardAdminSkinInfo')}" title="위저드 사용: <!--@if($mi->wizard != 'N')-->켜짐 (클릭하면 끄기)<!--@else-->꺼짐 (클릭하면 스킨 설정에서 켜기)<!--@end-->"><i class="fa fa-magic"></i><b class="tx">위저드 <!--@if($mi->wizard != 'N')-->ON<!--@else-->OFF<!--@end--></b></a>
+							<!--// 스킨 설정으로 바로가기 -->
+							<a class="bubble" href="{getUrl('act','dispBoardAdminSkinInfo')}" title="스킨 설정"><i class="fa fa-cog"></i><b class="tx">스킨 설정</b></a>
 							<!--@end-->
 							<!--// 최고관리자이면 관리자 페이지 버튼 출력 -->
 							<!--@if($logged_info->is_admin == 'Y' && $mi->display_setup_button != 'N')-->
