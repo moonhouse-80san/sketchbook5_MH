@@ -71,9 +71,6 @@ jQuery(function($){
 					&nbsp;&nbsp;<i cond="$oDocument->get('category_srl')" class='fa-solid fa-arrow-right-from-bracket'></i>&nbsp;
 					{$category_list[$oDocument->get('category_srl')]->title}
 			</div>
-			<div class="tWrite_Position">
-				<a cond="$grant->write_document" href="{getUrl('', 'mid', $mid, 'act', 'dispBoardWrite', 'category', $category ?? null)}" class="btn"><i class="fas fa-user-edit"></i> {$mi->write_buten}</a>
-			</div>
 		</div>
 
 		<!--// Wizard -->
@@ -101,8 +98,19 @@ jQuery(function($){
 
 		<!--// 헤더 -->
 		<div class="bd_hd<!--@if($oDocument->isExists())--> v2<!--@end--> clear">
-			<include cond="!$mi->breadcrumb" target="_breadcrumb.html" />
-
+			<!--// 폰트 버튼 -->
+			<div cond="$mi->font_btn!='N'" class="bd_font m_no fr" style="display:none"|cond="$oDocument->isExists() || $mi->font_btn=='2'">
+		<load target="js/font_ng.js" type="body" />
+				<a class="select tg_btn2" href="#" data-href=".bd_font_select"><b>T</b><strong><!--@if($mi->font=='ng')-->나눔고딕<!--@elseif($mi->font=='window_font')-->{$lang->window_font}<!--@elseif($mi->font=='tahoma')-->{$lang->tahoma}<!--@else-->{$lang->best_font}<!--@end--></strong><span class="arrow down"></span></a>
+				<div class="bd_font_select tg_cnt2"><button type="button" class="tg_blur2"></button>
+					<ul>
+						<li class="ui_font<!--@if(!$mi->font)--> on<!--@end-->"><a href="#" title="{$lang->best_font_dsc}">{$lang->best_font}</a><em>✔</em></li>
+						<li class="ng<!--@if($mi->font=='ng')--> on<!--@end-->"><a href="#">나눔고딕</a><em>✔</em></li>
+						<li class="window_font<!--@if($mi->font=='window_font')--> on<!--@end-->"><a href="#">{$lang->window_font}</a><em>✔</em></li>
+						<li class="tahoma<!--@if($mi->font=='tahoma')--> on<!--@end-->"><a href="#">{$lang->tahoma}</a><em>✔</em></li>
+					</ul><button type="button" class="tg_blur2"></button>
+				</div>
+			</div>
 			<!--// 우측 상단 설정 메뉴 -->
 			<div class="bd_set fr m_btn_wrp m_no">
 				<block cond="$grant->view && $mi->default_style!='guest' && $mi->default_style!='blog'">
@@ -114,7 +122,6 @@ jQuery(function($){
 				<!--@end-->
 				</block>
 				<block cond="!$oDocument->isExists()">
-					<span cond="$mi->font_btn=='2'" class="font_select"><a class="select tg_btn2" href="#" data-href=".bd_font_select"><b class="tx_ico_chk">T</b>{$lang->font}<i class="arrow down"></i></a></span>
 					<div cond="!$mo && $mi->top_btn==''" class="rd_nav_style2">
 						<div class="rd_nav<!--@if($mi->rd_nav_tx)--> rd_nav_tx<!--@end--> img_tx fr m_btn_wrp">
 							<!--// 관리자이면 설정 버튼 출력 -->
@@ -138,6 +145,8 @@ jQuery(function($){
 								<a class="bubble" href="{getUrl('act','dispMemberLoginForm')}" title="{$lang->cmd_login}"><i class="fa fa-sign-in-alt"></i><b class="tx">{$lang->cmd_login}</b></a>
 								<!--@end-->
 							<!--@end-->
+							<a cond="!$mi->srch_window" class="show_srch bubble" href="#" title="{$lang->search_info}"><b class="ico_16px search"></b>{$lang->cmd_search}</a>
+							<span cond="$mi->font_btn=='2'" class="font_select"><a class="select tg_btn2" href="#" data-href=".bd_font_select"><b class="tx_ico_chk">T</b>{$lang->font}<i class="arrow down"></i></a></span>
 							<a cond="$grant->write_document" class="edit m_no" href="{getUrl('', 'mid', $mid, 'act', 'dispBoardWrite', 'category', $category ?? null)}"><b class="ico_16px write"></b>{$mi->write_buten}</a>
 							<a cond="$grant->manager" class="edit m_no" href="{getUrl('','module','document','act','dispDocumentManageDocument')}" onclick="popopen(this.href,'manageDocument');return false"><i class="fa fa-check" style="font-size:11px"></i> {$lang->cmd_manage_document}</a>
 							<input cond="$grant->manager && $mi->default_style!='list'" type="checkbox" onclick="XE.checkboxToggleAll({ doClick:true });" class="iCheck" title="Check All" />
@@ -164,6 +173,10 @@ jQuery(function($){
 					<h2 cond="$mi->sub_title" class="clear"><i class="bg_color"></i>{$mi->sub_title}</h2>
 				</div>
 				<div cond="$mi->title_img" class="fl"><img src="{$mi->title_img}" alt="Title" /></div>
+				<!--// FAQ 검색창 -->
+				<div cond="$mi->srch_window!='N'" class="bd_faq_srch<!--@if($mi->srch_window==3)--> clear<!--@end-->" style="display:block"|cond="$mi->srch_window==2 || $search_keyword">
+					<include target="_search.html" />
+				</div>
 			</div>
 
 			<center><div cond="$grant->manager && $mi->write_top == 'Y'" class="sbtn_small sbtn-orange" style="margin-bottom:10px"><a href="{getUrl('', 'mid', $mid, 'act','dispBoardWrite','document_srl','')}"><i class="fas fa-user-edit"></i> {$mi->write_buten}</a></div></center>
