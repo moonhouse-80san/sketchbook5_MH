@@ -1335,3 +1335,10 @@ a.downimg:focus { background:url(../img/down02.png) no-repeat 0 0px; }
 .rd_nav.m_btn_wrp a{float:none;flex:0 0 auto;padding:9px 5px !important;white-space:nowrap}
 .rd_nav.m_btn_wrp .edit .fa,.rd_nav.m_btn_wrp .edit .fas{margin-right:1px}
 }
+
+/* 글쓰기 > 자주 쓰는 태그 목록 */
+.tag_preset_box{margin:6px 0 0;padding:8px;border:1px solid #ddd;border-radius:4px;background:#fafafa}
+.tag_preset_list{display:flex;flex-wrap:wrap;gap:6px}
+.tag_preset_item{padding:4px 10px;border:1px solid #ccc;border-radius:14px;background:#fff;color:#444;font-size:13px;line-height:1.4;cursor:pointer}
+.tag_preset_item.on{border-color:#f97316;background:#f97316;color:#fff}
+.tag_preset_close{display:block;margin:8px 0 0 auto;padding:2px 10px;border:1px solid #ccc;border-radius:3px;background:#fff;color:#666;font-size:12px;cursor:pointer}

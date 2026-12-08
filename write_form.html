@@ -38,6 +38,7 @@
 </div>
 
 <load target="js/editor.js" type="body" />
+<load cond="$mi->tag_preset" target="js/tag_preset.js" type="body" />
 
 <include cond="$mo && $mi->m_editor!=3" target="_write_form_mobile.html" />
 
@@ -188,7 +189,7 @@ if (!$oDocument->isExists() && $mi->content_default) Context::set('content', $mi
 	<div class="tag itx_wrp" cond="$mi->tag_view!=='N'">
 		<span class="itx_wrp">
 			<label for="tags">{$lang->tag} : {$lang->about_tag}</label>
-			<input type="text" name="tags" id="tags" value="{escape($oDocument->get('tags') ?? '', false)}" class="itx" />
+			<input type="text" name="tags" id="tags" value="{escape($oDocument->get('tags') ?? '', false)}" class="itx" data-presets="{escape($mi->tag_preset ?? '')}" />
 		</span>
 	</div>
 

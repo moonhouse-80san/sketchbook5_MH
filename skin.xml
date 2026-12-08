@@ -3325,6 +3325,12 @@
 				<description xml:lang="ko">댓글창 최하단에 광고 및 기타문구 출력(Html 가능)</description>
 				<description xml:lang="en">Display ads and other text at the bottom of the comment window (HTML possible)</description>
 			</var>
+			<var name="tag_preset" type="textarea">
+				<title xml:lang="ko">🏷️ 자주 쓰는 태그 등록</title>
+				<title xml:lang="en">🏷️ Preset Tags</title>
+				<description xml:lang="ko">자주 쓰는 태그를 쉼표(,) 또는 줄바꿈으로 구분해 등록합니다. 등록하면 글 작성 시 태그 입력칸을 클릭할 때 태그 목록이 열리고, 클릭해서 선택/해제할 수 있습니다. 비워두면 사용하지 않습니다.</description>
+				<description xml:lang="en">Register frequently used tags separated by commas or line breaks. When writing a post, clicking the tag field opens the list so tags can be toggled by click. Leave empty to disable.</description>
+			</var>
 		</group>
 		
 		<group>
