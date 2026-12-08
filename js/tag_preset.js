@@ -3,6 +3,7 @@
   $(function () {
     var $input = $('#tags');
     if (!$input.length) return;
+    if (window.tagPresetList) return; // 태그 프리셋 애드온이 있으면 애드온이 게시판 태그까지 함께 처리
 
     var presets = [];
     $.each(String($input.attr('data-presets') || '').split(/[,\n\r]+/), function (i, v) {

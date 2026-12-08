@@ -27,10 +27,10 @@ jQuery(function($){
 		.blur();
 
 // ColorPicker
-	$('.jPicker .Icon').live('mousedown',function(){
+	$(document).on('mousedown','.jPicker .Icon',function(){
 		$('#title_color').prev().css('visibility','hidden')
 	});
-	$('.jPicker.Container .Button input').live('mousedown',function(){
+	$(document).on('mousedown','.jPicker.Container .Button input',function(){
 		$('#title_color').prev().click();
 	});
 	$('.bd_wrt input[type=submit]').click(function(){
