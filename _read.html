@@ -400,24 +400,25 @@
 								$args->statusList = array('PUBLIC', 'SECRET');
 								$args->module_srl = $module_srl;
 								$args->category_srl = $category;
-								$args->list_count = $mi->list_count;
-								$args->sort_index = $mi->order_target;
+								$args->list_count = 1;
+								$args->sort_index = $mi->order_target ?: 'list_order';
 								if($sort_index) $args->sort_index = $sort_index;
-								$args->order_type = $mi->order_type;
+								$args->order_type = $mi->order_type ?: 'asc';
 								if($sort_index) $args->order_type = $order_type;
-								if($mi->except_notice=='Y') $prevnext_except_notice=1;
+								if($mi->except_notice != 'N') $args->s_is_notice = 'N';
+								if($mi->except_notice != 'N') $prevnext_except_notice = 1;
 							}
 							<!--@if(!$document_list[$no+1]->document_srl && $page!=1)-->
 								{@
 									$is_prevnext='P';
-									$args->page = $page-1;
+									$args->page = $total_count - $no;
 									$prevnext_list = executeQueryArray('document.getDocumentList',$args);
-									$prevnext_data = array_reverse($prevnext_list->data);
+									$prevnext_data = $prevnext_list->data;
 								}
 							<!--@else if(!$document_list[$no-1]->document_srl && $page!=$total_page)-->
 								{@
 									$is_prevnext='N';
-									$args->page = $page+1;
+									$args->page = $total_count - $no + 2;
 									$prevnext_list = executeQueryArray('document.getDocumentList',$args);
 									$prevnext_data = $prevnext_list->data;
 								}
