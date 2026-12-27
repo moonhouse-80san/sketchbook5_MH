@@ -35,7 +35,21 @@ body,input,textarea,select,button,table{font-family:{$_COOKIE['bd_viewer_font']}
 </block>
 </style>
 
-<div id="viewer" class="{$mi->colorset} viewer_style{$mi->viewer_style}<!--@if(!$mi->viewer_style)--> rd_nav_blk<!--@end-->">
+{@ $viewer_next_url = ''; $viewer_next_title = ''; $viewer_prev_url = ''; $viewer_prev_title = ''; }
+<!--@foreach($document_list as $__vno => $__vdoc)-->
+	<!--@if($document_srl == $__vdoc->document_srl)-->
+		<!--@if(isset($document_list[$__vno - 1]) && $document_list[$__vno - 1]->document_srl)-->
+			{@ $viewer_next_url = getUrl('document_srl', $document_list[$__vno - 1]->document_srl, 'listStyle', $listStyle, 'cpage', ''); }
+			{@ $viewer_next_title = $document_list[$__vno - 1]->getTitle(40); }
+		<!--@end-->
+		<!--@if(isset($document_list[$__vno + 1]) && $document_list[$__vno + 1]->document_srl)-->
+			{@ $viewer_prev_url = getUrl('document_srl', $document_list[$__vno + 1]->document_srl, 'listStyle', $listStyle, 'cpage', ''); }
+			{@ $viewer_prev_title = $document_list[$__vno + 1]->getTitle(40); }
+		<!--@end-->
+	<!--@end-->
+<!--@end-->
+
+<div id="viewer" data-read_default="book"|cond="$mi->viewer_read_mode=='book'" data-next-url="{$viewer_next_url}" data-next-title="{$viewer_next_title}" data-prev-url="{$viewer_prev_url}" data-prev-title="{$viewer_prev_title}" class="{$mi->colorset} viewer_style{$mi->viewer_style}<!--@if(!$mi->viewer_style)--> rd_nav_blk<!--@end-->">
 	<div id="bd_{$mi->module_srl}_{$oDocument->document_srl}" class="bd clear {$_COOKIE['use_np']} {$mi->fdb_count}<!--@if(!$mi->hover)--> hover_effect<!--@end-->" data-default_style="viewer" data-bdFilesType="{$mi->files_type}" data-bdImgOpt="Y"|cond="$mi->img_opt" data-bdImgLink="Y"|cond="!$mi->img_link && $mo" data-bdNavSide="N" style="max-width:{$mi->viewer_width}">
 		<!--// ie8; --><div id="rd_ie" class="ie8_only"><i class="tl"></i><i class="tc"></i><i class="tr"></i><i class="ml"></i><i class="mr"></i><i class="bl"></i><i class="bc"></i><i class="br"></i></div>
 

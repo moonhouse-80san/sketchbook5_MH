@@ -251,6 +251,7 @@
 <load cond="!isset($mi->fontawesome) || $mi->fontawesome==''" target="https://use.fontawesome.com/releases/v6.5.1/css/all.css" />
 <load cond="!isset($mi->sexy_button) || $mi->sexy_button==''" target="css/button.css" />
 <load target="css/board.css" />
+<load target="css/darkmode.css" />
 <load cond="$mi->colorset=='black'" target="css/black.css" />
 
 <!--// 커스텀 파일 넣기 -->
@@ -258,7 +259,6 @@
 <include cond="isset($grant->manager) && $grant->manager && isset($mi->ver_info) && $mi->ver_info=='Y'" target="ver.html" />
 
 <style data-id="bdCss">
-	.color_scheme_dark { color:var(--color-black) !important; background-color:var(--color-white) !important;}
 	<!--@if(isset($mi->font) && $mi->font)-->
 	.bd,.bd input,.bd textarea,.bd select,.bd button,.bd table{font-family:"NanumSquareNeo", <!--@if($mi->font=='ng')-->'Segoe UI',Meiryo,'나눔고딕',NanumGothic,ng,<!--@elseif($mi->font=='window_font')-->'Segoe UI',Meiryo,'맑은 고딕','Malgun Gothic',<!--@elseif($mi->font=='tahoma')-->Tahoma,'돋움',Dotum,<!--@end-->'Apple SD Gothic Neo',sans-serif}
 	<!--@if($mi->font=='tahoma')-->

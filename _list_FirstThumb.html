@@ -92,7 +92,7 @@
 					<span class="mid line_right" cond="$timeline_info"><span>Board :</span><b><a href="{getUrl('module_srl', $document->get('module_srl'))}"><strong>{htmlspecialchars($modules_info[$document->get('module_srl')]->browser_title)}</strong></a></b>
 					</span>
 					<span class="mid line_right" cond="!$timeline_info && $mi->include_modules">
-						<span>Board :</span><b><a href="{getUrl('', 'mid', $document->get('mid'))}"><strong style="color:#444">{$document->get('module_title')}</strong></a></b>
+						<span>Board :</span><b><a href="{getUrl('', 'mid', $document->get('mid'))}"><strong class="mh_txt_muted" style="color:#444">{$document->get('module_title')}</strong></a></b>
 					</span>
 					<span class="line_right" cond="!$mi->show_cate && $document->get('category_srl')" onclick="showUpdateExtraModal(this, {$document->document_srl}, {$document->get('category_srl')}, 'category')" style="cursor:pointer"|cond="$document->isGranted() && $use_category_update"><span>Category :</span><span style="text-decoration:underline; text-underline-position:under"|cond="$document->isGranted() && $use_category_update"> {$category_list[$document->get('category_srl')]->title ?? ''}</span></span>
 

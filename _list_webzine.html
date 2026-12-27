@@ -262,7 +262,7 @@
 				<span class="mid" cond="$timeline_info" style="background:url({$tpl_path}/images/common/line_1x10_e0e0e0.gif) no-repeat right 3px; padding-right:.5em; margin-right:.5em"><a href="{getUrl('module_srl', $document->get('module_srl'))}"><span>Board :</span><b><strong>{htmlspecialchars($modules_info[$document->get('module_srl')]->browser_title)}</strong></b></a>
 				</span>
 				<span class="mid" cond="!$timeline_info && $mi->include_modules" style="background:url({$tpl_path}/images/common/line_1x10_e0e0e0.gif) no-repeat right 7px; padding-right:.5em; margin-right:.5em">
-					<a href="{getUrl('module_srl', $document->get('module_srl'))}"><span>Board :</span><b><strong style="color:#444">{$document->get('module_title')}</strong></b></a>
+					<a href="{getUrl('module_srl', $document->get('module_srl'))}"><span>Board :</span><b><strong class="mh_txt_muted" style="color:#444">{$document->get('module_title')}</strong></b></a>
 				</span>
 				<span cond="$mi->use_category=='Y' && $document->get('category_srl')" onclick="showUpdateExtraModal(this, {$document->document_srl}, {$document->get('category_srl')}, 'category')" style="cursor:pointer"|cond="$document->isGranted() && $use_category_update"><span>Category :</span><b style="text-decoration:underline; text-underline-position:under"|cond="$document->isGranted() && $use_category_update">{$category_list[$document->get('category_srl')]->title}</b></span>
 				<span cond="$list_config['nick_name']"><i class="far fa-user"></i><b><a href="#popup_menu_area" class="member_{$document->get('member_srl')}" onclick="return false;">{$document->getNickName()}</a></b></span>

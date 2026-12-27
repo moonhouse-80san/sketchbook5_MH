@@ -4877,6 +4877,20 @@
 					<title xml:lang="en">Do Not Use</title>
 				</options>
 			</var>
+			<var name="viewer_mobile" type="radio" default="">
+				<title xml:lang="ko">✔ '뷰어로 보기' 모바일 출력</title>
+				<title xml:lang="en">✔ 'View as Viewer' Mobile Display</title>
+				<description xml:lang="ko">모바일(좁은 화면)에서 본문 우측 상단 '뷰어로 보기' 버튼 표시 여부입니다. 기본은 출력하지 않습니다.</description>
+				<description xml:lang="en">Whether to show the top-right 'View as Viewer' button on mobile (narrow screens). Default is hide.</description>
+				<options value="">
+					<title xml:lang="ko">출력 안함(기본)</title>
+					<title xml:lang="en">Hide (Default)</title>
+				</options>
+				<options value="Y">
+					<title xml:lang="ko">출력</title>
+					<title xml:lang="en">Display</title>
+				</options>
+			</var>
 			<var name="lst_viewer" type="radio">
 				<title xml:lang="ko">✔ 목록 게시물에 'viewer' 버튼</title>
 				<title xml:lang="en">✔ 'viewer' Button on List Posts</title>
@@ -4901,6 +4915,20 @@
 				<options value="2">
 					<title xml:lang="ko">옅은 회색 배경</title>
 					<title xml:lang="en">Light Gray Background</title>
+				</options>
+			</var>
+			<var name="viewer_read_mode" type="radio" default="">
+				<title xml:lang="ko">✔ 뷰어 기본 읽기 방식</title>
+				<title xml:lang="en">✔ Default Viewer Reading Mode</title>
+				<description xml:lang="ko">뷰어를 처음 열 때의 읽기 방식입니다. 방문자가 뷰어 화면에서 직접 고르면 그 선택이 우선합니다.</description>
+				<description xml:lang="en">Reading mode when the viewer is first opened. A choice made by the visitor in the viewer takes priority.</description>
+				<options value="">
+					<title xml:lang="ko">스크롤 (기본)</title>
+					<title xml:lang="en">Scroll (Default)</title>
+				</options>
+				<options value="book">
+					<title xml:lang="ko">책 넘김</title>
+					<title xml:lang="en">Book</title>
 				</options>
 			</var>
 			<var name="viewer_width" type="text">

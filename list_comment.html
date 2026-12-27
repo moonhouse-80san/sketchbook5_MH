@@ -69,9 +69,9 @@
 		<!--@elseif($time_calc >= 3600 && $time_calc < 86400)-->
 			<span style="color:orange">{floor($time_calc/3660).' 시간전'}</span>
 		<!--@elseif($time_calc >= 86400 && $time_calc < 172800)-->
-			<span style="color:black">하루전</span>
+			<span class="mh_txt_muted" style="color:black">하루전</span>
 		<!--@elseif($time_calc >= 172800 && $time_calc < 259200)-->
-			<span style="color:#777">2 일전</span>
+			<span class="mh_txt_muted" style="color:#777">2 일전</span>
 		<!--@elseif($time_calc >= 259200)-->
 			{zdate($val->regdate, 'm.d/H.i')}
 		<!--@end-->

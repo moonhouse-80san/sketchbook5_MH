@@ -99,7 +99,7 @@ jQuery(function($){
 		<!--// 헤더 -->
 		<div class="bd_hd<!--@if($oDocument->isExists())--> v2<!--@end--> clear">
 			<!--// 우측 상단 설정 메뉴 -->
-			<div class="bd_set fr m_btn_wrp m_no">
+			<div class="bd_set fr m_btn_wrp<!--@if(!($oDocument->isExists() && ($mi->viewer=='' || $mi->viewer=='Y') && $mi->viewer_mobile=='Y'))--> m_no<!--@end-->">
 				<block cond="$grant->view && $mi->default_style!='guest' && $mi->default_style!='blog'">
 				<a cond="$oDocument->isExists() && ($mi->viewer=='' || $mi->viewer=='Y')" class="bg_f_f9" href="#" onclick="window.open('{getUrl('listStyle','viewer','page','')}','viewer','width=9999,height=9999,scrollbars=yes,resizable=yes,toolbars=no');return false">✔ <strong>{$lang->viewer}</strong></a>
 				<!--@if($mi->link_board)-->

@@ -119,3 +119,428 @@
 .sbtn-dark:hover a i { color:#444; }
 .sbtn-white:hover a,
 .sbtn-white:hover a i { color:#fff; }
+
+/* ==========================================================================
+   Sexy Button 다크모드 지원 (2026-12-18)
+   - 라이믹스 표준 다크모드(body.color_scheme_dark)에서만 동작한다.
+     아래 모든 규칙은 body.color_scheme_dark 로 시작하므로 라이트 모드는 기존 그대로.
+   - mh_viewer(#vrs-app) 내부는 :not(#vrs-app):not(#vrs-app *) 가드로 건드리지 않는다.
+   - 팔레트: surface-2 #26252c / line #34323b / line-2 #4a4854 / ink #e8e3d9
+             ink-2 #bdb6a8 / ink-3 #8d8679 / accent #e0a06a
+   - 색상 버튼(blue/green/purple/orange/red)은 색(hue)을 유지하되 어두운 바탕 +
+     밝은 글자(대비 4.5:1 이상)로 바꾸고, yellow/sky 는 밝은 바탕 + 진한 글자로
+     대비를 확보한다.
+   - 특이도: 기존 레이아웃·게시판 스킨 darkmode.css 의 .sbtn 규칙(최대 2,3,1)을
+     이기도록 [class*="sbtn"] 를 덧붙여 (2,3,1) 이상으로 맞췄다.
+   ========================================================================== */
+
+/* ── 1) 기본(neutral) · gray : 흰 그라디언트 제거, 다크 회색 버튼 ─────────── */
+body.color_scheme_dark .sbtn[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #26252c !important;
+	background-image: none !important;
+	border-color: #34323b !important;
+	color: #bdb6a8 !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #34323b !important;
+	background-image: none !important;
+	border-color: #e0a06a !important;
+	color: #e8e3d9 !important;
+}
+body.color_scheme_dark .sbtn[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #1e1d23 !important;
+	border-color: #34323b !important;
+	color: #e8e3d9 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark .sbtn[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #e8e3d9 !important;
+	text-decoration: none !important;
+}
+body.color_scheme_dark .sbtn[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_small[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn_mini[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-gray[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *) {
+	color: #8d8679 !important;
+	text-shadow: none !important;
+}
+
+/* ── 2) white : 라이트의 흰 버튼 → 다크 표면 ─────────────────────────────── */
+body.color_scheme_dark .sbtn-white[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #26252c !important;
+	background-image: none !important;
+	border-color: #34323b !important;
+	color: #bdb6a8 !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-white[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #34323b !important;
+	background-image: none !important;
+	border-color: #e0a06a !important;
+	color: #e8e3d9 !important;
+}
+body.color_scheme_dark .sbtn-white[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #1e1d23 !important;
+	border-color: #34323b !important;
+	color: #e8e3d9 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-white[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-white[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-white[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-white[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #e8e3d9 !important;
+}
+body.color_scheme_dark .sbtn-white[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-white[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #8d8679 !important;
+	text-shadow: none !important;
+}
+
+/* ── 3) dark : 어두운 그라디언트 유지 + hover 의 흰 반전 제거 ─────────────── */
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #34323b !important;
+	background-image: linear-gradient(to bottom,#3d3b45,#2b2a32) !important;
+	border-color: #4a4854 !important;
+	color: #e8e3d9 !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #3f3d48 !important;
+	background-image: linear-gradient(to bottom,#494754,#34333c) !important;
+	border-color: #e0a06a !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #26252c !important;
+	background-image: none !important;
+	border-color: #4a4854 !important;
+	color: #e8e3d9 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.5) !important;
+}
+body.color_scheme_dark a.sbtn-dark[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-dark[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #e8e3d9 !important;
+}
+body.color_scheme_dark a.sbtn-dark[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-dark[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:hover a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"]:hover a i:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-dark[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-dark[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #bdb6a8 !important;
+	text-shadow: none !important;
+}
+
+/* ── 4) blue · green · purple · orange · red : 어두운 색면 + 흰 글자 ──────── */
+/* blue */
+body.color_scheme_dark .sbtn-blue[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #2a7aa3 !important;
+	background-image: linear-gradient(to bottom,#2a7aa3,#23678c) !important;
+	border-color: #1a4a64 !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-blue[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #23678c !important;
+	background-image: linear-gradient(to bottom,#23678c,#1d5878) !important;
+	border-color: #4aa3cc !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-blue[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #1b5474 !important;
+	background-image: none !important;
+	border-color: #1a4a64 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-blue[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-blue[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-blue[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-blue[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-blue[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #b8e2f7 !important;
+	text-shadow: none !important;
+}
+
+/* green */
+body.color_scheme_dark .sbtn-green[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #4a8235 !important;
+	background-image: linear-gradient(to bottom,#4a8235,#3e702b) !important;
+	border-color: #2a531b !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-green[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #3e702b !important;
+	background-image: linear-gradient(to bottom,#3e702b,#356125) !important;
+	border-color: #6aa552 !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-green[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #335c23 !important;
+	background-image: none !important;
+	border-color: #2a531b !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-green[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-green[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-green[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-green[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-green[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-green[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #cfe9bf !important;
+	text-shadow: none !important;
+}
+
+/* purple */
+body.color_scheme_dark .sbtn-purple[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #6a5bb0 !important;
+	background-image: linear-gradient(to bottom,#6a5bb0,#58499a) !important;
+	border-color: #3d3170 !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-purple[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #58499a !important;
+	background-image: linear-gradient(to bottom,#58499a,#4d3f8a) !important;
+	border-color: #8d7fd0 !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-purple[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #493c82 !important;
+	background-image: none !important;
+	border-color: #3d3170 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-purple[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-purple[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-purple[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-purple[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-purple[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #d8d0f5 !important;
+	text-shadow: none !important;
+}
+
+/* orange */
+body.color_scheme_dark .sbtn-orange[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #b0561b !important;
+	background-image: linear-gradient(to bottom,#b0561b,#9a4712) !important;
+	border-color: #6e340c !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-orange[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #9a4712 !important;
+	background-image: linear-gradient(to bottom,#9a4712,#853b0d) !important;
+	border-color: #d9863f !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-orange[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #813b0e !important;
+	background-image: none !important;
+	border-color: #6e340c !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-orange[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-orange[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-orange[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-orange[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-orange[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #ffd2a6 !important;
+	text-shadow: none !important;
+}
+
+/* red */
+body.color_scheme_dark .sbtn-red[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #b9463d !important;
+	background-image: linear-gradient(to bottom,#b9463d,#a23a32) !important;
+	border-color: #74231d !important;
+	color: #ffffff !important;
+	box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 2px rgba(0,0,0,.4) !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-red[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #a23a32 !important;
+	background-image: linear-gradient(to bottom,#a23a32,#8d2f28) !important;
+	border-color: #e2776e !important;
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-red[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #862f28 !important;
+	background-image: none !important;
+	border-color: #74231d !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.45) !important;
+}
+body.color_scheme_dark a.sbtn-red[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-red[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-red[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-red[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #ffffff !important;
+}
+body.color_scheme_dark .sbtn-red[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-red[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #ffc9c2 !important;
+	text-shadow: none !important;
+}
+
+/* ── 5) yellow : 밝은 노랑 유지 + 진한 갈색 글자(대비 7:1 이상) ───────────── */
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #fce374 !important;
+	background-image: linear-gradient(to bottom,#fce374,#fcdf5b) !important;
+	border-color: #c9ae34 !important;
+	color: #5a4400 !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #f5d85e !important;
+	background-image: linear-gradient(to bottom,#f5d85e,#f2d149) !important;
+	border-color: #e0c038 !important;
+	color: #4a3800 !important;
+}
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #e8cb4e !important;
+	background-image: none !important;
+	border-color: #c9ae34 !important;
+	color: #4a3800 !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.25) !important;
+}
+body.color_scheme_dark a.sbtn-yellow[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-yellow[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #5a4400 !important;
+}
+body.color_scheme_dark a.sbtn-yellow[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-yellow[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"]:hover a i:not(#vrs-app):not(#vrs-app *) {
+	color: #4a3800 !important;
+}
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-yellow[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #8a6a00 !important;
+	text-shadow: none !important;
+}
+
+/* ── 6) sky : 밝은 하늘색 유지 + 진한 남색 글자(대비 9:1 이상) ───────────── */
+body.color_scheme_dark .sbtn-sky[class*="sbtn"]:not(#vrs-app):not(#vrs-app *) {
+	background-color: #d6edfc !important;
+	background-image: linear-gradient(to bottom,#d9effd,#c6e4f8) !important;
+	border-color: #7fa9c2 !important;
+	color: #14384d !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+body.color_scheme_dark .sbtn-sky[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *) {
+	background-color: #c2e2f8 !important;
+	background-image: linear-gradient(to bottom,#c9e6fa,#b6dbf4) !important;
+	border-color: #668fa8 !important;
+	color: #0f2c3c !important;
+}
+body.color_scheme_dark .sbtn-sky[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *) {
+	background-color: #b0d6ee !important;
+	background-image: none !important;
+	border-color: #7fa9c2 !important;
+	color: #0f2c3c !important;
+	box-shadow: inset 0 2px 3px rgba(0,0,0,.25) !important;
+}
+body.color_scheme_dark a.sbtn-sky[class*="sbtn"]:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-sky[class*="sbtn"]:active:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] a:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] .sbtna:not(#vrs-app):not(#vrs-app *) {
+	color: #14384d !important;
+}
+body.color_scheme_dark a.sbtn-sky[class*="sbtn"]:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark a.sbtn-sky[class*="sbtn"]:focus:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] a:hover:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"]:hover a i:not(#vrs-app):not(#vrs-app *) {
+	color: #0f2c3c !important;
+}
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] i:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] .fa:not(#vrs-app):not(#vrs-app *),
+body.color_scheme_dark .sbtn-sky[class*="sbtn"] .far:not(#vrs-app):not(#vrs-app *) {
+	color: #2f6584 !important;
+	text-shadow: none !important;
+}

@@ -616,7 +616,7 @@
 </div>
 
 <!--// 목록 보이지 않을 때 보이는 하단 메뉴 -->
-<div cond="$mi->rd_lst && $mi->default_style!='blog'" class="btm_mn clear" style="border-top:1px solid #CCC">
+<div cond="$mi->rd_lst && $mi->default_style!='blog'" class="btm_mn clear">
 	<div class="fl">
 		<a class="btn_img" href="{getUrl('document_srl','')}"><i class="fa fa-bars"></i> {$lang->cmd_list}</a>
 		<a class="btn_img back_to" href="#bd_{$mi->module_srl}_{$oDocument->document_srl}"><i class="fa fa-arrow-up"></i> {$lang->cmd_move_up}</a>

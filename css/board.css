@@ -1103,7 +1103,7 @@ body.viewer{padding:0}
 #viewer_lst{margin-left:-5px}
 }
 @media only screen and (max-width:420px){
-#viewer_lst{display:none !important}
+/* 모바일 뷰어 목록은 viewer_book.css 에서 하단 우측으로 표시 */
 }
 
 /* Double Webzine */
