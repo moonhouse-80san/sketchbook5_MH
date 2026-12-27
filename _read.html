@@ -23,9 +23,15 @@
 	elseif(is_numeric($mi->autoscroll_hide_hours)) $mi->autoscroll_hide_hours = max(0, (float)$mi->autoscroll_hide_hours);
 	else $mi->autoscroll_hide_hours = 24;
 	if($mi->autoscroll_show_on_mobile !== 'Y') $mi->autoscroll_show_on_mobile = 'N';
+	// PC 출력안함이어도 뷰어로 보기에서는 PC에 출력
+	$autoscroll_show_on_pc = ($mi->autoscroll_show_on_pc === 'N') ? 'N' : 'Y';
+	if($mi->default_style == 'viewer') $autoscroll_show_on_pc = 'Y';
+	// 뷰어에는 .btm_mn 이 없으므로 대상을 못 찾으면 댓글 위치까지 스크롤
+	if($mi->default_style == 'viewer') $mi->autoscroll_target .= ', #cmtPosition';
 	$autoscroll_target_json = json_encode($mi->autoscroll_target);
 	$autoscroll_dial_json = json_encode($mi->autoscroll_dial);
 	$autoscroll_show_on_mobile_json = json_encode($mi->autoscroll_show_on_mobile);
+	$autoscroll_show_on_pc_json = json_encode($autoscroll_show_on_pc);
 }
 
 <load target="css/spoiler.css" />
@@ -40,6 +46,7 @@
 	window.xe_autoscroll_show_speed_dial = {$autoscroll_dial_json};
 	window.xe_autoscroll_hide_hours = {$mi->autoscroll_hide_hours};
 	window.xe_autoscroll_show_on_mobile = {$autoscroll_show_on_mobile_json};
+	window.xe_autoscroll_show_on_pc = {$autoscroll_show_on_pc_json};
 </script>
 <script src="js/autoscroll.js" cond="!$mi->autoscroll_use==''"></script>
 
@@ -442,7 +449,7 @@
 							<!--@end-->
 						</block>
 					</block>
-					<div style="max-width:{$mi->viewer_width}px"|cond="$mi->default_style=='viewer'">
+					<div style="max-width:{$mi->viewer_width}"|cond="$mi->default_style=='viewer'">
 						<a cond="$document_list[$no+1]->document_srl" class="bd_rd_prev bubble no_bubble fl<!--@if($mi->default_style=='viewer')--> right<!--@end-->" href="{getUrl('document_srl',$document_list[$no+1]->document_srl)}">
 							<span cond="!$mi->prev_next" class="p"><em class="link"><i class="fa fa-angle-left"></i> Prev</em> {$document_list[$no+1]->getTitle($mi->prev_next_cut_size)}</span>
 							<span class="wrp prev_next">

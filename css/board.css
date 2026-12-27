@@ -1346,3 +1346,15 @@ a.downimg:focus { background:url(../img/down02.png) no-repeat 0 0px; }
 /* 상단 메뉴 > 위저드 사용 켜기/끄기 */
 .rd_nav .mh_wz_toggle .fa{opacity:.35}
 .rd_nav .mh_wz_toggle.on .fa{opacity:1;color:#f97316}
+
+/* 게시물을 뷰어로 보기 : 상단 설정창 우측 끝에 맞추고 아래 간격 */
+.bd_hd:not(.v2) .bd_set > a.viewer_with{float:right;clear:both;margin:0 0 8px}
+.bd_hd:not(.v2) .bd_set > .rd_nav_style2{clear:both}
+/* 꺼짐 : 흰 배경 + 회색 OFF / 켜짐 : 파란 배경 + ON */
+.bd_set > a.viewer_with{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 12px;border:1px solid #ccc;border-radius:14px;background:#fff;color:#888}
+.bd_set > a.viewer_with.on:before{display:none}
+.bd_set > a.viewer_with:after{content:"OFF";min-width:30px;border-radius:9px;background:#bbb;color:#fff;font:700 10px/18px Arial,sans-serif;text-align:center}
+.bd_set > a.viewer_with.on{border-color:#2f7ad1;background:#2f7ad1;color:#fff}
+.bd_set > a.viewer_with.on strong{font-weight:700}
+.bd_set > a.viewer_with.on:after{content:"ON";background:#fff;color:#2f7ad1}
+.bd_set > a.viewer_with,.bd_set > a.viewer_with strong,.bd_set > a.bg_f_f9,.bd_set > a.bg_f_f9 strong{font-size:14px !important;line-height:20px;letter-spacing:normal}

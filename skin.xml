@@ -4123,6 +4123,20 @@
 					<title xml:lang="en">7 days</title>
 				</options>
 			</var>
+			<var name="autoscroll_show_on_pc" type="radio" default="Y">
+				<title xml:lang="ko">　┖ PC 출력</title>
+				<title xml:lang="en">　┖ Show on PC</title>
+				<description xml:lang="ko">PC(데스크톱·노트북)에서 자동 스크롤 퀵메뉴를 표시할지 선택합니다.</description>
+				<description xml:lang="en">Whether to show the auto-scroll quick menu on PC (desktop/laptop).</description>
+				<options value="Y">
+					<title xml:lang="ko">출력함 (기본)</title>
+					<title xml:lang="en">Show (Default)</title>
+				</options>
+				<options value="N">
+					<title xml:lang="ko">출력안함</title>
+					<title xml:lang="en">Hide</title>
+				</options>
+			</var>
 			<var name="autoscroll_show_on_mobile" type="radio" default="N">
 				<title xml:lang="ko">　┖ 모바일 출력</title>
 				<title xml:lang="en">　┖ Show on Mobile</title>
@@ -4133,8 +4147,8 @@
 					<title xml:lang="en">Show</title>
 				</options>
 				<options value="N">
-					<title xml:lang="ko">출력안함</title>
-					<title xml:lang="en">Hide</title>
+					<title xml:lang="ko">출력안함 (기본)</title>
+					<title xml:lang="en">Hide (Default)</title>
 				</options>
 			</var>
 			<var name="flag_user" type="radio">
@@ -4845,12 +4859,12 @@
 					<title xml:lang="en">Activated at Start</title>
 				</options>
 			</var>
-			<var name="viewer" type="radio" default="N">
+			<var name="viewer" type="radio" default="Y">
 				<title xml:lang="ko">✔ '뷰어로 보기' 버튼</title>
 				<title xml:lang="en">✔ 'View as Viewer' Button</title>
 				<description xml:lang="ko">본문에서 '뷰어로 보기' 버튼을 설정합니다.</description>
 				<description xml:lang="en">Sets the 'View as Viewer' button in the document.</description>
-				<options value="">
+				<options value="Y">
 					<title xml:lang="ko">본문 우측 상단(기본)</title>
 					<title xml:lang="en">Top Right of Document (Default)</title>
 				</options>
@@ -4892,8 +4906,8 @@
 			<var name="viewer_width" type="text">
 				<title xml:lang="ko">✔ 뷰어 본문 넓이</title>
 				<title xml:lang="en">✔ Viewer Document Width</title>
-				<description xml:lang="ko">본문의 최대 넓이를 설정합니다. '숫자'만 입력하세요.(단위는 px입니다) 입력하지 않으면 '720' 입니다.</description>
-				<description xml:lang="en">Sets the maximum width of the document. Enter only 'numbers' (unit is px). If not entered, '720'.</description>
+				<description xml:lang="ko">본문의 최대 넓이를 설정합니다. 숫자만 입력하면 px 단위입니다. % 단위도 가능합니다(예: 80%). 입력하지 않으면 '720' 입니다.</description>
+				<description xml:lang="en">Sets the maximum width of the document. Numbers only = px. % is also allowed (e.g. 80%). If empty, defaults to '720'.</description>
 			</var>
 			<var name="viewer_lst" type="radio">
 				<title xml:lang="ko">✔ 우측 목록 표시</title>

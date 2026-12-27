@@ -65,7 +65,10 @@
 
 	if(isset($_COOKIE['bd_font']) && !isset($mi->font_btn)) $mi->font = $_COOKIE['bd_font'];
 	if(isset($_COOKIE['bd_editor'])) $mi->cmt_wrt = $_COOKIE['bd_editor'];
-	if(isset($_COOKIE['cookie_viewer_with'])) $mi->viewer_with = '';
+	// viewer_with: 쿠키로 버튼 표시 설정을 지우지 않음. on/off만 쿠키로 판단
+	// viewer_width: 비어 있으면 720px, 숫자만 있으면 px 부여 ({@ 블록 안 중괄호 금지)
+	if(!isset($mi->viewer_width) || $mi->viewer_width === '') $mi->viewer_width = '720px';
+	elseif(is_numeric($mi->viewer_width)) $mi->viewer_width = $mi->viewer_width . 'px';
 
 	if(isset($mi->custom_color)) $mi->color = $mi->custom_color;
 	if(isset($mi->custom_shadow)) $mi->shadow = $mi->custom_shadow;

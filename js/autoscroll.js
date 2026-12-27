@@ -1,13 +1,15 @@
 (function($) {
 	$(function() {
-		// 모바일 출력 여부 (스킨 설정, 기본값: 출력안함)
+		// PC/모바일 출력 여부 (스킨 설정)
+		// PC: 기본 출력함 / 모바일: 기본 출력안함
+		const showOnPc = window.xe_autoscroll_show_on_pc !== 'N';
 		const showOnMobile = window.xe_autoscroll_show_on_mobile === 'Y';
 		const isMobile = (function() {
 			if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return true;
 			return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
 		})();
-		if (isMobile && !showOnMobile) {
-			return; // 모바일에서 출력안함이면 퀵메뉴 생성하지 않음
+		if (isMobile ? !showOnMobile : !showOnPc) {
+			return; // 해당 환경에서 출력안함이면 퀵메뉴 생성하지 않음
 		}
 
 		// 닫기 후 재표시까지 시간(시간 단위, 스킨 설정 / 기본 24)
@@ -181,17 +183,21 @@
 			document.addEventListener('touchend', onDragEnd);
 		})();
 
+		// 접힘/펼침 (스크롤 중 자동 축소, 더블클릭 수동 토글 공용)
+		function applyCollapsed(collapsed) {
+			$box.toggleClass('collapsed', collapsed);
+		}
+		function restoreCollapsedPreference() {
+			applyCollapsed(localStorage.getItem('autoscrollCollapsed') === 'Y');
+		}
+
 		// 자동 스크롤 라벨을 더블클릭(PC) / 더블탭(모바일)하면 퀵메뉴 박스를 접었다/펼쳤다 함
 		(function enableCollapseToggle() {
 			const handle = document.getElementById('autoscroll-drag-handle');
 			if (!handle) return;
 
-			function applyCollapsed(collapsed) {
-				$box.toggleClass('collapsed', collapsed);
-			}
-
 			// 저장된 접힘 상태 복원 (새로고침해도 유지)
-			applyCollapsed(localStorage.getItem('autoscrollCollapsed') === 'Y');
+			restoreCollapsedPreference();
 
 			function toggleCollapsed() {
 				const next = !$box.hasClass('collapsed');
@@ -393,6 +399,9 @@
 		}
 
 		function startAutoScroll(saveState = true) {
+			// 뷰어 책 넘김 화면에서는 스크롤하지 않음
+			if ($('body').hasClass('viewer_book')) return;
+
 			const target = getTarget();
 			if ($(target).length === 0) return;
 
@@ -401,6 +410,8 @@
 
 			isScrolling = true;
 			$("#scroll-toggle-btn").addClass("active").text("▣ Stop");
+			// 스크롤 시작 시 퀵메뉴 자동 축소 (시야 가림 최소화)
+			applyCollapsed(true);
 
 			if (saveState) {
 				localStorage.setItem("autoScrollState", "ON");
@@ -422,6 +433,8 @@
 				animationFrameId = null;
 			}
 			$("#scroll-toggle-btn").removeClass("active").text("▶ Start");
+			// 스크롤 종료 시 사용자가 저장한 접힘 상태로 복원 (기본은 펼침)
+			restoreCollapsedPreference();
 			
 			if (changeStorage) {
 				localStorage.setItem("autoScrollState", "OFF");
